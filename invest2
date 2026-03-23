@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>MWCents | Acompanhe Conta Investidor - Crescimento com Baixo Risco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c12;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 12, 18, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 24px;
+            color: #0a0c12;
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff, #a0c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-badge {
+            font-size: 14px;
+            background: rgba(0, 212, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #00d4ff;
+            font-weight: 500;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00d4ff;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 80px;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.08), transparent 60%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(0, 212, 255, 0.12);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #00d4ff;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 212, 255, 0.25);
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: #00d4ff;
+            border-bottom: 3px solid #00d4ff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #b0b8d0;
+            margin-bottom: 32px;
+            max-width: 90%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #00d4ff, #0099cc);
+            border: none;
+            padding: 16px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #0a0c12;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px rgba(0, 212, 255, 0.4);
+            background: linear-gradient(95deg, #1adcff, #00aadd);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #00d4ff;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            margin: 0;
+            color: #8f98b0;
+        }
+
+        .hero-image {
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 32px;
+            padding: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-align: center;
+        }
+
+        .mt5-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        /* Seções */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #8f98b0;
+            max-width: 700px;
+            margin: 0 auto 56px;
+            font-size: 18px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: rgba(20, 24, 36, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 32px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            transform: translateY(-6px);
+        }
+
+        .card-icon {
+            font-size: 44px;
+            margin-bottom: 24px;
+            color: #00d4ff;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: #b0b8d0;
+            line-height: 1.5;
+        }
+
+        .cents-box {
+            background: linear-gradient(125deg, rgba(0, 212, 255, 0.08), rgba(0, 153, 204, 0.05));
+            border-radius: 32px;
+            padding: 48px;
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            margin-top: 24px;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .benefit-item i {
+            color: #00d4ff;
+            font-size: 20px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .faq-item {
+            background: rgba(20, 24, 36, 0.5);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-item h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #00d4ff;
+        }
+
+        .disclaimer {
+            background: rgba(255, 70, 70, 0.08);
+            border-left: 4px solid #ff6644;
+            padding: 20px 28px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #a0a8c0;
+            margin-top: 48px;
+        }
+
+        .form-section {
+            background: linear-gradient(145deg, #10141f, #080b10);
+            border-radius: 48px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .input-group input {
+            padding: 16px 24px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #0f121c;
+            width: 320px;
+            font-size: 16px;
+            color: white;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #00d4ff;
+        }
+
+        footer {
+            padding: 48px 0 32px;
+            text-align: center;
+            color: #6f78a0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                max-width: 100%;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+            .section-title {
+                font-size: 30px;
+            }
+            .cents-box {
+                padding: 28px;
+            }
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .input-group input {
+                width: 100%;
+            }
+            .btn-primary {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo-area">
+            <div class="logo-icon">MW</div>
+            <div class="logo-text">MWCents</div>
+            <div class="logo-badge">MT5</div>
+        </div>
+        <div>
+            <button class="btn-outline-light" id="scrollCtaBtn">Acessar conta investidor</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <i class="fas fa-chart-line"></i> Acompanhamento gratuito
+                </div>
+                <h1>MWCents: <span>crescimento com baixo risco</span> — sem custos, sem surpresas</h1>
+                <p>Acompanhe uma conta Cents real no MT5, veja cada operação do nosso robô e entenda como crescer capital com disciplina e segurança. <strong>100% gratuito</strong>.</p>
+                <button class="btn-primary" id="heroCtaBtn">
+                    <i class="fab fa-meta"></i> Conectar como investidor
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>Baixo risco</h3>
+                        <p>Gestão profissional</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Conta Cents</h3>
+                        <p>Operações reais</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>MT5</h3>
+                        <p>Tecnologia avançada</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="mt5-icon">
+                    <i class="fab fa-trade-federation"></i> 📊
+                </div>
+                <div style="font-size: 18px; font-weight: 600; margin: 12px 0 8px;">MetaTrader 5</div>
+                <p style="font-size: 14px; color:#b0b8d0;">Acompanhamento em tempo real via login investidor</p>
+                <div style="margin-top: 20px; background: #00d4ff10; border-radius: 40px; padding: 10px; font-size: 13px;">
+                    🔐 Acesso somente leitura
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que é conta Cents -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">O que é uma <span style="color:#00d4ff;">Conta Cents</span>?</h2>
+            <p class="section-sub">A tecnologia que permite operar com exposição reduzida e controle absoluto do risco</p>
+            <div class="cents-box">
+                <p style="font-size: 18px; margin-bottom: 24px;">Uma <strong>conta Cents</strong> exibe o saldo em centavos, mas replica as condições de uma conta real. No MWCents, utilizamos esse tipo de estrutura para garantir:</p>
+                <div class="benefits-list">
+                    <div class="benefit-item"><i class="fas fa-shield-alt"></i> Risco reduzido por operação</div>
+                    <div class="benefit-item"><i class="fas fa-chart-simple"></i> Crescimento consistente</div>
+                    <div class="benefit-item"><i class="fas fa-calculator"></i> Gestão de capital cirúrgica</div>
+                    <div class="benefit-item"><i class="fas fa-eye"></i> Transparência total para investidores</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Foco: crescimento baixo risco -->
+    <section>
+        <div class="container">
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Crescimento de Capital</h3>
+                    <p>Nosso EA foi desenhado para proteger o patrimônio e crescer de forma sustentável, sem exponenciação agressiva.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Baixo Risco</h3>
+                    <p>Operações com tamanhos de lote reduzidos, stop loss rigoroso e foco em alta taxa de acerto.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>Sem custo para acompanhar</h3>
+                    <p>Você não paga nada. Apenas conecte-se como investidor e veja a performance em tempo real no MT5.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que acompanhar gratuitamente? -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Por que acompanhar <span style="color:#00d4ff;">gratuitamente</span>?</h2>
+            <p class="section-sub">Acesso completo à conta investidor MWCents (MT5)</p>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-gem card-icon"></i><h3>✅ Gratuito</h3><p>Sem custo, sem depósito mínimo, sem letras pequenas.</p></div>
+                <div class="card"><i class="fas fa-chart-simple card-icon"></i><h3>✅ Transparente</h3><p>Acesso real às operações, histórico e estatísticas.</p></div>
+                <div class="card"><i class="fas fa-graduation-cap card-icon"></i><h3>✅ Educativo</h3><p>Entenda como um robô profissional opera com foco em capital de baixo risco.</p></div>
+                <div class="card"><i class="fas fa-lock-open card-icon"></i><h3>✅ Sem compromisso</h3><p>Você observa, analisa e decide quando quiser.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário / Chamada final -->
+    <section>
+        <div class="container">
+            <div class="form-section">
+                <i class="fas fa-chalkboard-user" style="font-size: 48px; color:#00d4ff; margin-bottom: 16px; display: inline-block;"></i>
+                <h2 style="font-size: 32px; margin-bottom: 12px;">Receba o acesso investidor MWCents</h2>
+                <p style="margin-bottom: 8px;">Conecte-se à conta Cents no MetaTrader 5 e acompanhe cada operação.</p>
+                <p style="color:#00d4ff; margin-bottom: 20px;"><strong>⚡ 100% gratuito • credenciais de leitura • risco controlado</strong></p>
+                
+                <form id="accessForm" action="#" method="post">
+                    <div class="input-group">
+                        <input type="email" placeholder="Seu melhor e-mail" id="emailInput" required>
+                        <button type="submit" class="btn-primary" style="padding: 14px 32px;">Enviar e obter acesso →</button>
+                    </div>
+                    <p style="font-size: 12px; color:#6f78a0; margin-top: 20px;">🔒 Enviamos as credenciais de investidor diretamente para seu e-mail. Nenhum dado compartilhado.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Perguntas frequentes</h2>
+            <div class="faq-grid">
+                <div class="faq-item"><h4><i class="fas fa-question-circle"></i> Preciso investir para acompanhar?</h4><p>Não. O acompanhamento é totalmente gratuito, você recebe apenas um login de investidor para visualizar a conta Cents no MT5.</p></div>
+                <div class="faq-item"><h4><i class="fas fa-mobile-alt"></i> O que preciso para acessar?</h4><p>Ter o MetaTrader 5 instalado (PC ou celular) e um e-mail válido para receber as credenciais.</p></div>
+                <div class="faq-item"><h4><i class="fas fa-chart-line"></i> Posso copiar as operações?</h4><p>O acesso é somente leitura, mas você pode replicar a lógica posteriormente. O foco agora é demonstrar a consistência do MWCents.</p></div>
+                <div class="faq-item"><h4><i class="fas fa-coins"></i> Por que conta Cents?</h4><p>Reduz a exposição real, mantém o foco em crescimento de capital com baixo risco — ideal para provar a eficácia da estratégia.</p></div>
+            </div>
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i> Acompanhamento apenas para fins educativos e demonstrativos. Performance passada não garante resultados futuros. O mercado financeiro envolve riscos. Esta não é uma recomendação de investimento.
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>MWCents — Estratégia para MetaTrader 5 | Foco em crescimento de capital com baixo risco</p>
+        <p style="margin-top: 12px;">© 2025 MWCents • Acompanhamento gratuito • Conta Cents investidor</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll & form handler
+    document.getElementById('scrollCtaBtn')?.addEventListener('click', () => {
+        document.querySelector('.form-section')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('heroCtaBtn')?.addEventListener('click', () => {
+        document.querySelector('.form-section')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const form = document.getElementById('accessForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('emailInput')?.value.trim();
+            if (!email || !email.includes('@')) {
+                alert('Por favor, insira um e-mail válido para receber as credenciais de acesso à conta investidor.');
+                return;
+            }
+            // Simulação de envio - substitua pela lógica do seu backend
+            alert(`✅ Obrigado! As credenciais de acesso investidor (MT5) foram enviadas para ${email}. Verifique sua caixa de entrada ou spam.`);
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
